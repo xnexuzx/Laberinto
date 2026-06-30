@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{ mapa.nombre }} — Laberinto DFS con Pila Dinámica y algoritmo DFS.">
+    <title>{{ mapa.nombre }} — Laberinto DFS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/juego.css') }}">
+</head>
+<body>
+
+    <div class="header">
+        <h1>[ {{ mapa.nombre }} ]</h1>
+        <a href="/">← Volver a niveles</a>
+    </div>
+
+    <div id="estado">Usa ← → ↑ ↓  o  W A S D para moverte</div>
+
+    <div id="datos-servidor" data-mapa='{{ mapa | tojson }}' data-nivel="{{ nivel }}" hidden></div>
+
+    <div id="tablero"></div>
+
+    <div class="controles">
+        <button id="btn-modo" onclick="toggleModo()">🤖 Ver DFS</button>
+        <button id="btn-resolver" onclick="resolverLaberinto()" style="display:none">▶ Resolver con DFS</button>
+        <button id="btn-reiniciar" onclick="reiniciar()">↺ Reiniciar</button>
+    </div>
+
+    <div class="panel">
+        <div><span id="lbl-pasos">Tus pasos:</span> <span id="info-pasos">0</span></div>
+        <div><span id="lbl-progreso">Posición:</span> <span id="info-progreso">(0, 0)</span></div>
+        <div>Ruta crítica: <span id="info-ruta">—</span></div>
+        <div><span id="lbl-pila">Tamaño pila:</span> <span id="info-pila">—</span></div>
+    </div>
+
+    <div id="div-velocidad" class="velocidad" style="display:none">
+        <label for="vel">Velocidad:</label>
+        <input type="range" id="vel" min="10" max="500" value="120" step="10">
+        <span id="vel-label">lento</span>
+    </div>
+
+    <div class="leyenda">
+        <div class="leyenda-item">
+            <div class="leyenda-color" style="background:#3a3a3a; border:1px solid #2e2e2e"></div>
+            Libre
+        </div>
+        <div class="leyenda-item">
+            <div class="leyenda-color" style="background:#111111; border:1px solid #000000"></div>
+            Pared
+        </div>
+        <div class="leyenda-item">
+            <div class="leyenda-color" style="background:#14532d"></div>
+            Inicio
+        </div>
+        <div class="leyenda-item">
+            <div class="leyenda-color" style="background:#7c3aed"></div>
+            Salida
+        </div>
+        <div class="leyenda-item">
+            <div class="leyenda-color" style="background:#1a8a82; border:1px solid #20b2aa"></div>
+            Explorado
+        </div>
+        <div class="leyenda-item">
+            <div class="leyenda-color" style="background:#20b2aa; border:1px solid #2dd4bf"></div>
+            Ruta correcta
+        </div>
+        <div class="leyenda-item">
+            <div class="leyenda-color" style="background:#4ade80; border-radius:50%"></div>
+            Personaje
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/juego.js') }}"></script>
+
+</body>
+</html>

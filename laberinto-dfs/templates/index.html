@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Laberinto DFS — Estructura de Datos I. Selecciona un nivel para resolver con DFS y Pila Dinámica.">
+    <title>Laberinto DFS — Estructura de Datos I</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+
+<body>
+    <h1>[ LABERINTO DFS ]</h1>
+    <p class="subtitulo">Estructura de Datos I — Pila Dinámica + Búsqueda en Profundidad</p>
+
+    <div class="niveles">
+        {% for nivel in niveles %}
+        <a href="/juego/{{ nivel.id }}" class="tarjeta">
+            <div class="numero">{{ nivel.id }}</div>
+            <div class="nombre">{{ nivel.nombre }}</div>
+            <div class="dimensiones">{{ nivel.filas }} × {{ nivel.columnas }}</div>
+        </a>
+        {% endfor %}
+    </div>
+
+    <div class="footer-info">
+        <p>Algoritmo: DFS con Pila de Nodos Enlazados</p>
+    </div>
+</body>
+
+</html>

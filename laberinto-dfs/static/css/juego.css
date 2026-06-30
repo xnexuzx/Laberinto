@@ -1,0 +1,246 @@
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+/* ── Variables de color ── */
+:root {
+    --bg-primary:    #141414;   /* grafito neutro — sin cast azul */
+    --bg-secondary:  #222222;
+    --bg-card:       #1e1e1e;
+    --border:        #383838;
+    --border-hover:  #4ade80;
+    --text-primary:  #f0f0f0;
+    --text-muted:    #b0b0b0;
+    --text-dim:      #808080;
+    --text-dimmer:   #585858;
+    --accent:        #4ade80;
+    --accent-dark:   #166534;
+    --danger:        #f87171;
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    /* Inter para UI general; JetBrains Mono solo donde se necesite monospace */
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* ── Botones ── */
+button {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 0.7rem 1.8rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.02em;
+}
+
+button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 0 12px rgba(74, 222, 128, 0.15);
+}
+
+button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+button:disabled:hover {
+    border-color: var(--border);
+    color: var(--text-primary);
+    box-shadow: none;
+}
+
+/* ── Slider ── */
+input[type="range"] {
+    accent-color: var(--accent);
+    width: 120px;
+    cursor: pointer;
+}
+
+/* ── Layout de la página del juego ── */
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.8rem 1rem;
+    gap: 1.1rem;
+}
+
+/* ── Header ── */
+.header {
+    text-align: center;
+}
+
+.header h1 {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent);
+    font-size: 1.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+.header a {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.header a:hover {
+    color: var(--text-muted);
+}
+
+/* ── Estado del algoritmo ── */
+#estado {
+    font-size: 1rem;
+    color: var(--text-muted);
+    min-height: 1.6rem;
+    text-align: center;
+    transition: color 0.3s;
+    font-weight: 500;
+}
+
+#estado.exito {
+    color: var(--accent);
+}
+
+#estado.fallo {
+    color: var(--danger);
+}
+
+/* ── Tablero ── */
+#tablero {
+    display: grid;
+    gap: 2px;
+    /* grid-template-columns se define dinámicamente en JS */
+}
+
+.celda {
+    width: 40px;
+    height: 40px;
+    border-radius: 3px;
+    position: relative;
+    transition: background-color 0.12s;
+}
+
+/* Estados de las celdas */
+.celda.pared {
+    background: #111111;
+    border: 1px solid #000000;
+}
+
+.celda.libre {
+    background: #3a3a3a;
+    border: 1px solid #2e2e2e;
+}
+
+.celda.visitada {
+    background: #1a8a82a1;
+    border: 1px solid #1a8a82a1;
+}
+
+.celda.ruta {
+    background: #20b2aa;
+    border: 1px solid #2dd4bf;
+}
+
+/* Inicio y salida al final para que siempre mantengan su color sobre la ruta */
+.celda.inicio {
+    background: #14532d;
+    border: 1px solid #166534;
+}
+
+.celda.salida {
+    background: #7c3aed;
+    border: 1px solid #6d28d9;
+}
+
+/* ── El personaje — punto verde con glow ── */
+.personaje {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background: var(--accent);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px var(--accent), 0 0 22px rgba(74, 222, 128, 0.4);
+    z-index: 10;
+}
+
+/* ── Panel de información ── */
+.panel {
+    display: flex;
+    gap: 2rem;
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.panel span {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* ── Controles ── */
+.controles {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+#btn-resolver {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* ── Velocidad ── */
+.velocidad {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* ── Leyenda ── */
+.leyenda {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 0.875rem;
+}
+
+.leyenda-item {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--text-muted);
+}
+
+.leyenda-color {
+    width: 15px;
+    height: 15px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}

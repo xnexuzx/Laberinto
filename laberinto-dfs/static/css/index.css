@@ -1,0 +1,159 @@
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+/* ── Variables de color ── */
+:root {
+    --bg-primary:    #141414;   /* grafito neutro — sin cast azul */
+    --bg-secondary:  #222222;
+    --bg-card:       #1e1e1e;
+    --border:        #383838;
+    --border-hover:  #4ade80;
+    --text-primary:  #f0f0f0;
+    --text-muted:    #b0b0b0;
+    --text-dim:      #808080;
+    --text-dimmer:   #585858;
+    --accent:        #4ade80;
+    --accent-dark:   #166534;
+    --danger:        #f87171;
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    /* Inter para UI general; JetBrains Mono solo donde se necesite monospace */
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* ── Botones ── */
+button {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 0.7rem 1.8rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.02em;
+}
+
+button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 0 12px rgba(74, 222, 128, 0.15);
+}
+
+button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+button:disabled:hover {
+    border-color: var(--border);
+    color: var(--text-primary);
+    box-shadow: none;
+}
+
+/* ── Slider ── */
+input[type="range"] {
+    accent-color: var(--accent);
+    width: 120px;
+    cursor: pointer;
+}
+
+/* ── Layout de página de inicio ── */
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    gap: 0;
+}
+
+h1 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2.6rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.6rem;
+    text-align: center;
+}
+
+.subtitulo {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 3.5rem;
+    letter-spacing: 0.02em;
+    text-align: center;
+}
+
+/* ── Grid de tarjetas ── */
+.niveles {
+    display: flex;
+    gap: 1.8rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.tarjeta {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    width: 220px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.tarjeta:hover {
+    border-color: var(--accent);
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(74, 222, 128, 0.14);
+}
+
+.tarjeta .numero {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 3.5rem;
+    color: var(--accent);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 1rem;
+}
+
+.tarjeta .nombre {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.tarjeta .dimensiones {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* ── Footer ── */
+.footer-info {
+    margin-top: 3.5rem;
+    color: var(--text-dim);
+    font-size: 0.875rem;
+    text-align: center;
+}
